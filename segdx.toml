@@ -1,0 +1,84 @@
+# segdx config for the real v12 evaluation dataset (segdx spec §6).
+# Fill in [dataset].base_dir below, then run:
+#   segdx check --config segdx.toml     # stage 1
+#   segdx volumes --config segdx.toml   # stage 2
+
+[dataset]
+# TODO: point this at the real dataset root (the directory that directly
+# contains sample folders "1", "2", "3", "4" -- see spec §1.1).
+base_dir   = "/path/to/testing-data_v12"
+raw_name   = "Flatten_561"
+mask_name  = "Flatten_561_mask"
+voxel_size = [2.0, 0.3, 0.3]
+
+[topology]
+connectivity = 26
+tau          = [0.0, 0.1, 0.5]
+edge_metric  = "gt_coverage"
+
+[size_class]
+min_volume = 40
+max_volume = 10000
+
+[parity]
+# Fixed to reproduce evaluation_report.xlsx (segdx spec §3.1) -- do not
+# change these to match [topology]/[size_class] above.
+min_iou       = 0.5
+min_size      = 0
+hd_percentile = 95.0
+# connectivity intentionally omitted: TOML has no `null` literal, so an
+# absent key here means "pass None through to skimage's own default",
+# matching analysis.py's actual (unconfigured) run (see config.py's
+# module docstring and spec §3.1).
+
+[[models]]
+name  = "v12_unet_baseline"
+arch  = "unet"
+clahe = false
+dark  = false
+
+[[models]]
+name  = "v12_unet_clahe"
+arch  = "unet"
+clahe = true
+dark  = false
+
+[[models]]
+name  = "v12_unet_dark"
+arch  = "unet"
+clahe = false
+dark  = true
+
+[[models]]
+name  = "v12_unet_clahe_dark"
+arch  = "unet"
+clahe = true
+dark  = true
+
+[[models]]
+name  = "v12_swin_unetr_baseline"
+arch  = "swin_unetr"
+clahe = false
+dark  = false
+
+[[models]]
+name  = "v12_swin_unetr_clahe"
+arch  = "swin_unetr"
+clahe = true
+dark  = false
+
+[[models]]
+name  = "v12_swin_unetr_dark"
+arch  = "swin_unetr"
+clahe = false
+dark  = true
+
+[[models]]
+name  = "v12_swin_unetr_clahe_dark"
+arch  = "swin_unetr"
+clahe = true
+dark  = true
+
+[output]
+results_dir = "results/"
+cache_dir   = ".cache/segdx/"

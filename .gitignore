@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+
+# segdx spec §5.6: cache never lives in results/, and results/ itself is
+# run output, not source.
+.cache/
+results/
